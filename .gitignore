@@ -1,0 +1,47 @@
+# Data — never commit images, masks, or annotations
+images/
+masks/
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+
+# CVAT exports and annotation files
+*.xml
+*.json
+labelmap.txt
+ImageSets/
+SegmentationClass/
+SegmentationObject/
+
+# Results
+results/
+
+# Models
+models/
+*.pt
+*.pth
+*.onnx
+*.pb
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Claude
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb

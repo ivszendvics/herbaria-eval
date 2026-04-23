@@ -1,0 +1,51 @@
+data:
+  images_dir: "images"
+  masks_dir: "masks"
+  extensions: [".jpg", ".jpeg", ".png", ".tif", ".tiff"]
+
+methods:
+  leafmachine2:
+    enabled: true
+    model: "yolov8n.pt"        # auto-downloads on first run
+    conf_threshold: 0.25
+    iou_threshold: 0.45
+    img_size: 640
+    min_area_ratio: 0.001      # ignore boxes < 0.1% of image area
+    max_area_ratio: 0.65       # ignore boxes > 65% (likely the plant itself)
+
+  hespi:
+    enabled: true
+    backend: "easyocr"         # "easyocr" | "east"
+    east_model_path: "models/frozen_east_text_detection.pb"
+    east_confidence: 0.5
+    east_nms_threshold: 0.4
+    easyocr_languages: ["en"]
+    min_confidence: 0.3
+    dilation_kernel: 30        # pixels to dilate text boxes into label blocks
+
+  plantsam:
+    enabled: true
+    backend: "mobile_sam"      # "mobile_sam" | "grabcut"
+    checkpoint: "models/mobile_sam.pt"
+    device: "auto"             # "auto" | "cpu" | "cuda" | "mps"
+    points_per_side: 16
+    pred_iou_thresh: 0.80
+    stability_score_thresh: 0.90
+
+  custom:
+    enabled: true
+    white_threshold: 190       # pixel brightness threshold for "label white"
+    min_area_ratio: 0.001
+    max_area_ratio: 0.40
+    aspect_ratio_min: 0.05
+    aspect_ratio_max: 20.0
+    dilation_kernel: 10
+
+evaluation:
+  output_dir: "results"
+  save_csv: true
+  save_visualizations: true
+  n_visualizations: 10         # number of images to visualize; -1 = all
+
+processing:
+  n_jobs: 1                    # parallel workers (set >1 for speed; beware GPU memory)
